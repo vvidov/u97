@@ -1,0 +1,111 @@
+[📋 Table of Contents](../toc.md)
+
+---
+
+# creocc
+
+Creates an empty occurrence of the specified entity. 
+
+creocc Entity, OccurrenceNumber
+
+## Parameters
+
+  * Entityname of an entity where an occurrence is to be created. Can be a string, or a field, variable, function, or parameter that evaluates to a string. 
+
+  * OccurrenceNumberposition of the new occurrence; can be a constant, or field (or indirect reference to a field), variable, or function that can be converted to a whole (integer) number; the value will be truncated to form an integer .
+
+## Return Values
+
+Table 1. Values returned in $statusValue | Meaning  
+---|---  
+<0 | An error occurred. $procerror contains the exact error.   
+>=0 | Statement executed successfully  
+  
+Table 2. Values commonly returned by $procerror following creocc Value  |  Error constant  |  Meaning   
+---|---|---  
+-1102  | <UPROCERR_ENTITY> | The entity name provided is not a valid name or the entity is not painted on the component.   
+-1203 | <UPROCERR_RANGE> | The occurrence number is out of range.  
+  
+## Use
+
+Allowed in all Uniface component types.
+
+## Description
+
+The creocc statement creates an empty occurrence of Entity at the position indicated by OccurrenceNumber. 
+
+If OccurrenceNumber is: 
+
+  * < 0occurrence is added (appended) after the last occurrence in the hitlist ($hits+1). 
+
+  * 0empty occurrence is created, using the current occurrence number. The new occurrence is inserted before the old active occurrence, so the effect is to increase all subsequent occurrence sequence numbers by 1. 
+
+  * From 1 to the current number of occurrences of Entity, plus 1 (inclusive)an empty occurrence is created at the indicated position. 
+
+  * Greater than the current number of occurrences of Entity plus one$status is set to -1 and no occurrence is created. 
+
+If the component contains only the default (empty) occurrence for an entity, the first use of creocc does not add an additional empty occurrence, while subsequent uses do. If the default occurrence contains either an initial value declared on the Define Component Field Properties form or a field assigned a value with the /init switch, it is treated as an existing occurrence and a second occurrence is created. 
+
+## Example: Converting Text to Occurrences
+
+The following example shows the use of the creocc statement to create empty occurrences of an entity. The data originated as a text dump of a database of video tapes. The following Proc code shows the conversion from the raw (unformatted) text into more meaningful data: 
+
+    ; trigger: <Execute>
+    
+    retrieve "VIDEO_DONE"   ; get video data (text)
+    setocc "VIDEO_DATA", 1  ; position at first occurrence
+    $10 = 0                 ; zero counter
+    repeat
+       message/nobeep "loop counter = %%$10"
+       creocc "VIDEO_DONE", -1  ; make an empty occurrence
+       if ($status < 0)
+          break
+       endif
+       V_NUM.VIDEO_DONE = TAPE_NUM.VIDEO_DATA
+    
+       $1 = START         ; load start time (text) into $1
+       call TEXT_TO_TIME  ; convert to time storage, --> $2
+       V_START = $2
+    
+       $1 = end           ; do the same for end time
+       call TEXT_TO_TIME
+       V_END = $2
+    
+       V_TITLE_1.VIDEO_DONE = "%%TITLE_1.VIDEO_DATA%%TITLE_1A.VIDEO_DATA"
+       V_TITLE_2.VIDEO_DONE = "%%TITLE_2.VIDEO_DATA%%TITLE_2A.VIDEO_DATA"
+    
+       $10 = $10 + 1
+       setocc "VIDEO_DATA", ($curocc + 1)
+       if ($status < 0)
+          break
+       endif
+    until ($10 = $hits)
+    edit
+
+## Example: Changing the Add/Insert Occurrence Trigger Behavior
+
+If you want to change the behavior of the Add/Insert Occurrence trigger, you can include a creocc statement in the trigger. For example: 
+
+    ; trigger: Add/Insert Occurrence
+    
+    if ($rettype = 65)
+       creocc "INVOICE", $curocc + 1  ; add occurrence after current
+    else
+       creocc "INVOICE", $curocc      ; insert occurrence before current
+    endif
+    numgen "INV_COUNT", 1, $variation ; generate new invoice number
+    INV_NUM/init = $result            ; set new invoice number
+
+**Related Information**  
+
+remocc
+
+setocc
+
+[$curocc](curocc.md "Return the sequence number of the current occurrence in the hitlist.")
+
+[$hits](hits.md "Return the number of occurrences in the hitlist.")
+
+[$entname](entname.md "Return the name of the current entity or check for the existence of an entity in the component.")
+
+[Add/Insert Occurrence](AddInsertOccurrence.md "For handling a users request to add or insert a new occurrence of the entity in a form.")

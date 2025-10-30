@@ -1,0 +1,32 @@
+[📋 Table of Contents](../toc.md)
+
+---
+
+# $HANKAKU_FONT1
+
+Apply single-byte storage to FONT1 for the HANKAKU character set. 
+
+$HANKAKU_FONT1 {=} TRUE | FALSE
+
+## Defaults
+
+Assignment file: | client assignment files  
+---|---  
+Section: | [SETTINGS]  
+Default value: | FALSE  
+  
+## Description
+
+![Note icon](../images/note_icon.gif)Note: The $HANKAKU_FONT1 setting is provided for compatibility with earlier Uniface versions. It should be used only on a Japanese system. 
+
+When set to TRUE, Hankaku Katakana characters and ASCII can be entered when the field syntax definition MUL (Unicode range 00-FF) is used. The $EXTENDED_SYNTAX setting is ignored. 
+
+There are two types of HankakuHankaku Katakana () containing one-byte characters, and Zenkaku Katakana () containing double-byte characters.
+
+When $HANKAKU_FONT1 is set to TRUE, all Hankaku Katakana characters in the region FF61-FF9F are mapped to Font 1, that is, to extended ASCII. The setting has no effect on Zenkaku Katakana double byte characters. 
+
+When the field syntax is MUL, only characters from Font 0 and Font 1 can be entered. However, some string fields may require single-byte Hankaku characters as input. With MUL in the field syntax definition and $HANKAKU_FONT1 set to TRUE, ASCII and half-width characters from region FF61-FF9F can be entered, nothing else. 
+
+**Related Information**  
+
+[$EXTENDED_SYNTAX](EXTENDED_SYNTAX.md "Specify which characters are allowed as extended characters \(~& or ~@\) in the field syntax definition.")

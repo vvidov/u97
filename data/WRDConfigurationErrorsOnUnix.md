@@ -1,0 +1,17 @@
+[📋 Table of Contents](../toc.md)
+
+---
+
+# Uniface WRD Configuration Errors on Unix
+
+When configuring the Uniface WRD servlet, you may encounter error situations.
+
+![Note icon](../images/note_icon.gif)Note:  In the following table, URouter refers to the Uniface Router, UServer to the Uniface Server, and WRD to the Uniface Web Request Dispatcher.
+
+Table 1. WRD Configuration ErrorsUnix Symptom in browser  |  Possible Cause  |  Resolution   
+---|---|---  
+The page cannot be displayed.  HTTP 500 - Internal server error Internet Explorer.  |  This is a WebApplication Server environment with repository on NT4 and all files on NT4 and using IIS Web server with JRUN. The UServer on Unix is used as an application server for the HTTP requests.  The URouter on Unix is not started.  error.log file reports, for example, Couldnt connect to application server: Cannot connect to the Uniface process on the remote address/port. The system returned: Connection refused: no further information. |  Start URouter on Unix.  Try the Uniface Server Page again.   
+The page cannot be displayed.  HTTP 500 - Internal server error Internet Explorer.  |  The URouter is started on Unix using another port number (specified by $default_net) than specified in the Middleware string.  error.log file reports, for example, Couldnt connect to application server: Cannot connect to the Uniface process on the remote address/port. The system returned: Connection refused.  |  Stop URouter.  Specify same port numbers in Middleware string of servlet and for URouter (for example, in the .asn file using $DEFAULT_NET).  Start URouter on Unix.  Try the Uniface Server Page again.   
+The page cannot be displayed.  HTTP 500 - Internal server error Internet Explorer  |  URouter on Unix is not started. error.log file of iPlanet 4.0 reports, for example, Internal error: Failed to load servlet. |  Start URouter on Unix.  Try the Uniface Server Page again.   
+Style sheets do not work.  |  The style sheet specification in the Uniface Server Page does not match the file specification of the style sheet file. This can occur on Unix because Unix is case-sensitive for files. For example, a style sheet reference ../css/Applic.css does not match the file applic.css on the Unix Web server.  error.log file of iPlanet 4.0 reports Cant find /local/products/httpd/nes402docs/webapp/css/Applic.css.  |  Be consistent when specifying style sheets. For example, use lowercase names for the references in the Server Page and for the file specifications on the Web server side.   
+Image in Image control on Server Page is not displayed.  |  The image source specification in the Uniface Server Page does not match the file specification of the image file. This can occur on Unix because Unix is case-sensitive for files. For example, an image source for an Image control is specified as ../Images/cup.gif, while subdirectory images exist on Web server side only.  error.log file of iPlanet 4.0 reports Cant find /local/products/httpd/nes402docs/webapp/Images/cup.gif.  |  Be consistent when specifying image source names. For example, use lowercase names for the references to image source directories in the Server Page and for the image source directories on the Web server side.

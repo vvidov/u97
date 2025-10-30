@@ -1,0 +1,7 @@
+[📋 Table of Contents](../toc.md)
+
+---
+
+# Maximum Field Repetition
+
+The maximum number of subfield repetitions allowed in the field. The default for this definition specifies one subfield, that is, a field that contains no subfields.

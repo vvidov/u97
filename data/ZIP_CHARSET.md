@@ -1,0 +1,76 @@
+[📋 Table of Contents](../toc.md)
+
+---
+
+# $ZIP_CHARSET
+
+Sets the character set used for reading and writing from zip archives. 
+
+$ZIP_CHARSET = CharacterSet
+
+## Arguments
+
+CharacterSetcharacter set supported by both the operating system and Uniface. The allowed values for CharacterSet are listed in the column (Character set) of the following table. 
+
+Table 1. Uniface-Supported Character Sets Character set |  Description |  Platform  
+---|---|---  
+CP1250 |  Code page 1250 for Eastern European language |  Windows  
+CP1251 |  Code page 1251 for Cyrillic language |  Windows  
+CP1252 |  Code page 1252 for Western European language |  Windows  
+CP1253 |  Code page 1253 for Greek |  Windows  
+CP1255 |  Code page 1255 for Hebrew |  Windows  
+CP1256 |  Code page 1256 for Arabic |  Windows  
+CP708 |  Code page 708 (7-bit) for Arabic |  Windows  
+BIG5 |  Traditional Chinese character set BIG5. |  Windows, Unix  
+GB (or GB2312) |  Simplified Chinese character set GB2312-80 (code page 936) |  Windows, Unix   
+KSC (or KSC5601) |  Korean character set KSC5601-1992 (code page 949) |  Windows, Unix   
+Shift-JIS |  Japanese character set Shift-JIS ( code page 932 and 943) |  Windows, Unix   
+EUC |  Japanese character set EUC |  Unix  
+LATIN1 (or DEC) |  ISO 8859-1 for Western European languages |  Unix   
+LATIN2 |  ISO 8859-2 for Eastern European languages |  Unix   
+LATIN5 |  ISO 8859-5 for Cyrillic languages |  Unix   
+LATIN6 |  ISO 8859-6 for Arabic |  Unix   
+LATIN7 |  ISO 8859-7 for Greek |  Unix   
+LATIN8 |  ISO 8859-8 for Hebrew |  Unix   
+037 |  CCSID for English |  iSeries  
+500 |  CCSID for English without  |  Multilingual iSeries  
+870 |  CCSID for Easter European languages |  iSeries  
+424 |  CCSID for Hebrew |  iSeries  
+935 |  CCSID for Simplified Chinese |  iSeries  
+933 |  CCSID for Korean |  iSeries  
+9301 |  CCSID for Japanese |  iSeries  
+9391 |  CCSID for Japanese |  iSeries  
+273 |  CCSID for German/Austrian without  |  iSeries  
+1141 |  CCSID for German/Austrian with  |  iSeries  
+280 |  CCSID for Italian without  |  iSeries  
+1144 |  CCSID for Italian with  |  iSeries  
+284 |  CCSID for Spanish without  |  iSeries  
+1145 |  CCSID for Spanish with  |  iSeries  
+297 |  CCSID for French without  |  iSeries  
+1147 |  CCSID for French with  |  iSeries  
+278 |  CCSID for Finish/Swedish without  |  iSeries  
+1143 |  CCSID for Finish/Swedish with  |  iSeries  
+AIX (or IBMRT) |  IBM RT |    
+CP437 (or IBMPC) |  IBM PC code page 437, used in DOS programs |   
+CP850 |  IBM PC code page 850 |   
+UTF8 |  Unicode |   
+  
+## Defaults
+
+Assignment file: | client assignment files  
+---|---  
+Section: | [SETTINGS]  
+Default value: | Value of $SYS_CHARSET  
+  
+## Description
+
+If not specified, the value of $SYS_CHARSET is used.
+
+**Related Information**  
+
+$SYS_CHARSET
+
+____________________
+
+1|  On Japanese iSeries (AS/400) only: If your database contains data that was stored using code pages 930 or 939 prior to Uniface 9.4 with R116, use codepage 930B or 939B to retain the (incorrect) way the characters \,  and  are stored. In R116 and 9.5, code pages 930 and 939 were changed to correctly convert these characters. The old codepages have been renamed 930B and 939B for compatiblity.   
+---|---

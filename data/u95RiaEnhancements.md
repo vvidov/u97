@@ -1,0 +1,31 @@
+[📋 Table of Contents](../toc.md)
+
+---
+
+# Uniface 9.5: Uniface RIA Enhancements
+
+Uniface 9.5 makes it possible to make Uniface Rich Internet Applications (RIAs) even more responsive and dynamic by enabling code to be executed in the browser, instead of only on the server. 
+
+Table 1. Changes in Uniface 9.5 New Feature |  Impact |  More Information  
+---|---|---  
+Support for client-side code execution |  Enabling code to be executed on the client makes it possible to reduce the number of server-client communication rounds, especially when the browser already has required information. Support for client-side processing includes new Proc instructions, the ability to implement triggers and operations as JavaScript, and changes in runtime support and configuration. |  [Executing Logic in the Browser](ExecutingLogicInBrowser.md "Uniface provides extensive support for executing logic in the browser, making it possible to reduce unnecessary data exchange between the client and the server.")  
+JavaScript APIs for client-side processing in DSPs |  The JavaScript APIs are object-oriented programming interfaces that make it possible to execute triggers and operations on the client of a RIA application, without round-trip processing to the server. |  [APIs: JavaScript](javaScriptApi.md "The Uniface JavaScript APIs are object-oriented programming interfaces that make it possible to execute code of dynamic server ages in the browser, without round-trip processing to the server.")  
+Non-Protected DSP Widgets |  To make it possible to set the value of display-only fields using the Uniface JavaScript API, the following DSP widgets are now available in a non-protected version:
+
+  * CommandButton
+  * FlatButton 
+  * PictureButton 
+  * Picture
+  * StaticText
+  * RawHTML 
+
+The normal version of these widgets cannot be edited in the browserthe field syntax is set to NED (non-editable). However, the non-protected versions allow changes by the Uniface JavaScript API. |  [Widgets for Dynamic Server Pages](dspWidgets.md "The Dynamic Server Page \(DSP\) features a rich set of widgets for presenting data in the browser.")  
+Support for incremental searching |  Modern Web applications often feature the ability to search incrementally, meaning the returned list of items is refined as you type in more characters. Uniface introduces a new OnEdit trigger for the EditBox widget in DSPs, which can be used to implement the client-side of the functionality. A complete working sample, including both DSPs and a database search service, is provided on uniface.info. |  [OnEdit](OnEdit.md "The OnEdit extended trigger is fired as soon as a field value is changed as a result of user interaction, such as entering a character, cutting or pasting text, or undo or redo of character entry.") trigger  
+Improved session management and security |  Uniface now provides a session management API for the Web Request Dispatcher (WRD).  The API enables you to invalidate the current session and request a new session at critical points in the application, such as after authentication or before committing data. You can call the session API commands using the $webinfo("SESSIONCOMMANDS") channel.  You can also use the API to set session attributes which can be shared by several components that access the session (such as an authentication service and DSP). You can specify session attributes using $webinfo("REQUESTCONTEXT") ![Note icon](../images/note_icon.gif)Note: The Session Management API is new in Uniface 9.5.01. It was not available in the Uniface 9.5 Controlled Release |  [State and Session Management](StateAndSessionManagement.md "All Uniface server pages are stateless and therefore need to explicitly store and manage state information so that it is available for the duration of the HTTP session. To understand session and state management in Uniface, it is useful to examine what happens with state information in the course of an HTTP session.") [APIs: Session Management](apsSessionManagement.md "The session management API provides an interface to the Web Request Dispatcher \(WRD\) that enables you to change and control the HTTP session. You can invalidate the current session, or create a new session with \(or without\) the same state information and session attributes.") [$webinfo (SESSIONCOMMANDS)](webinfo_SESSIONCOMMANDS.md "Use the SESSIONCOMMANDS channel to invoke session management API calls.") [$webinfo (REQUESTCONTEXT)](webinfo_REQUESTCONTEXT.md "Get or set request context attributes.")  
+Web security guidelines |  Web applications present developers with more security challenges than a desktop or client/server application. Guidelines have been added to the documentation about the threats that web applications need to defend against, and the ways in which you can design and implement your Uniface web application to do this. |  Web Security Guidelines  
+New Tutorials |  New RIA Tutorials have been added and existing tutorials updated. |  [Tutorial: Developing a Web Application](tutorialWeb1_Intro.md "In this tutorial, you will build a web application using dynamic server pages. The application enables you to create, retrieve and update sales orders and their order lines in a web environment.") [Tutorial: Enhancing the Web Application: Master-Detail Web Pages](tutorialWeb2_ScopingIntro.md "In this tutorial, we enhance the web application to create a master-detail construction. It demonstrates the use of the DspContainer widget to embed multiple DSP components, the scope Proc declaration to control the data that is sent to and from the server, and the concept of data blocking while waiting for client-server communication to complete.") [Tutorial: Enhancing the Web Application: Executing Logic in Browser](tutorialWeb3_RunAtClientIntro.md "In this tutorial, we enhance the web application with JavaScript that is executed in the browser. This provides more interactivity and reduces the round-trip communication required between the browser and the server.")  
+| |   
+
+**Related Information**  
+
+[Uniface 9.4: Web Development Enhancements](u94RIASupport.md "Uniface 9.4 features support for rich internet applications \(RIA\) that are more interactive, faster, and more flexible, as well as enhancements in the way static server pages \(USPs\) are developed.")

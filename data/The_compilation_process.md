@@ -1,0 +1,91 @@
+[📋 Table of Contents](../toc.md)
+
+---
+
+# Compilation Process
+
+Most editors have a Compile menu option that starts the compilation process. For some objects (such as components, services, global objects, and startup shells), compilation results in compiled objects that can be used in the Uniface runtime environment. For other objects (such as templates and include Procs), the compiler only checks the definition, syntax, and/or integrity. 
+
+Compilation takes places in phases, each performing a specific task. The compiler initiates each phase based on the type of object. The compilation phases are:
+
+  1. Get component data structureanalyzes the data structure and builds an entity and field structure from it. The data structure holds the list of entities that are used on the component and their nested relationships
+
+  2. Analyze model definitionsloads entity, field, key, and relationship information from the application model. Warnings are generated for definitions that are not found. Modeled Proc modules are collected and precompiled.
+
+  3. Prepare internal schema structurerearranges the loaded entities and fields to the data structure sequence. 
+
+  4. Analyze local relationshipscollects local (non-modeled) entity and field definitions in the component, and determines the relationships (up or down) between entities. Local Proc modules are collected and precompiled. 
+
+  5. Creation of layout to field mapping (Background text)generates the static part of form components, labels, frames, as well as the creation of the layout to field mapping.
+
+  6. Component variablesgenerates the definitions for component-level variables.
+
+  7. Procs compilationcompiles the Proc modules gathered and precompiled in previous phases; it handles duplicate Proc Entries and overlaid Operations and Extended Triggers. It checks syntax and references to non-existing fields, (global) variables, and (global) Proc modules, for generated warnings and errors, and then creates compiled Proc blocks for every Proc module.
+
+While checking references to global Procs and global variables, Uniface uses the most recently compiled versions of all global objects. 
+
+  8. Structure tablescreates the logical entity/field tables, where, the structured data (occurrences) is stored in temporary Uniface memory (hit list) at runtime.
+
+  9. Descriptorgenerates the component signature.
+
+  10. Save compiled objectcombines the newly created information in one compiled object, for example component, menu, global Proc, or startup shell. By default, components are compressed between 25% and 30% of their original size when stored to disk.
+
+The following table shows the compiler phases used to compile Uniface object types. The numbers represent the phase sequence number and the Uniface object types are:
+
+  * A=Application model
+
+  * O=Public Collection Operation
+
+  * U=Startup shell
+
+  * F=Form Component
+
+  * S=Service Component
+
+  * R=Report
+
+  * U=Uniface Server Page
+
+  * E=Component Template
+
+  * P=Global Proc
+
+  * V=Global Variable
+
+  * C=Global Constant
+
+  * I=Include Proc
+
+  * G=Global Objects (Messages/Help Text, Glyphs, Panels, Translation Tables)
+
+  * M=Menu
+
+  * T=Individual Trigger
+
+Table 1. Compilation PhasesCompilation phase | Uniface object types  
+---|---  
+A | O | U | F | S | R | U | E | P | V | C | I | G | M | T  
+Get data structure |  |  |  1  | 1  |  1  |  1  |  1  |  1  |  |  |  |  |  |  |   
+Analyze model definitions  |  1  |  1  |  |  2  |  2  |  2  |  2  |  2  |  |  |  |  |  |  |   
+Prepare internal schema structure  |  2  |  |  |  3  | 3  |  3  |  3  |  3  |  |  |  |  |  |  |   
+Analyze component relationships  |  3  |  |  |  4  |  4  |  4  |  4  |  4  |  |  |  |  |  |  |   
+Create layout to field mapping (Background text)  |  |  |  2  |  5  |  5  |  5  |  5  |  5  |  |  |  |  |  |  |   
+Component variables  |  |  |  |  6  |  6  |  6  |  6  |  6 |  |  1  |  |  |  |  |   
+Procs compilation  |  |  2  |  3  |  7  |  7  |  7  |  7  |  7  |  1  |  |  |  |  |  1 |  11  
+Structure tables  |  |  |  |  8  |  8  |  8  |  8  |  8  |  |  |  |  |  |  |   
+Descriptor  |  |  3  |  |  9  |  9  |  9  |  9  |  9  |  |  |  |  |  |  |   
+Save Compiled Object  |  4  |  4  |  4  |  |  |  |  10  |  |  2  |  2  |  |  |  1  |  2  |   
+  
+**Subtopics**
+
+  * [Proc Modules in Triggers](Proc_modules_in_triggers.md)  
+Each component contains many triggers and each trigger can contain one or more Proc modules. A Proc module starts with an entry or operation statement, or at the beginning of the Proc code in a trigger. A Proc module is terminated by an end statement, another entry or operation statement, or the end of the Proc code in a trigger. 
+  * [Component Compilation](Component_compilation.md)  
+The Proc compiler uses the compiled trigger object code to build a cross-reference table that is used to resolve references to labels. Labels in one trigger can be referenced by another, as can global Procs.
+  * [Tables Generated by Compilation](Tables_generated_by_the_compilation_process.md)  
+During component compilation, information about the internal tables created by Uniface can be placed in the message frame. 
+
+____________________
+
+1| Syntax errors can be generated for unresolved precompiler directives.  
+---|---

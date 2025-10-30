@@ -1,0 +1,37 @@
+[📋 Table of Contents](../toc.md)
+
+---
+
+# Differences Between Uniface 9.4 CR and Uniface 9.4 Beta
+
+The Uniface 9.4 Controlled Release introduces a number of changes in the way RIA functionality is implemented. If you were a beta tester, you need to be aware of the changes between the beta and controlled release versions. 
+
+![Note icon](../images/note_icon.gif)Note: Applications that you build with Uniface 9.4 CR are forward-compatible, meaning that they will run on future versions of Uniface. This is not true for applications built with the Beta release. 
+
+Table 1. What's New in Uniface 9.4 CR Since Uniface 9.4 Beta Feature |  Description |  Details  
+---|---|---  
+New DspContainer widget |  The DspContainer widget allows you to build RIA web pages using multiple DSP components.  |  [DspContainer](dsp_dspContainer.md "The DspContainer DSP widget provides a mechanism for embedding multiple DSPs in a Web page.")  
+Support for duplicate entities in single web page |  In Uniface 9.4 Beta, an entity had to be unique within a RIA web page, even if the page was constructed with multiple DSP components. In Uniface 9.4 CR, you can use the DspContainer widget to define the same entity in multiple DSP components and use these components to construct a single RIA web page.   
+For security reasons you must explicitly make a trigger public to the web using the Proc instruction public web. |  You must explicitly declare that a trigger or operation is accessible from the browser by putting a public web declaration in the trigger. If this declaration is omitted, the trigger is not executed.  As a result, the Triggers tab in the DSP widget properties is no longer required and has been removed.  |  [web](web.md "Determines whether the trigger or operation in which the web keyword is used can be called from a web browser in a dynamic request-response exchange.")  
+Scope declarations in triggers and operations |  You can define a scope block after a web declaration to define the data to be included in a request-response exchange. This enables you to: 
+
+  * Reduce the amount of data traffic between browser and server when a DSP trigger gets fired. In the 9.4 Beta, all data in the component data was included in both the request and response. It is now possible to make a distinction between request (input scope) and response (output scope).
+  * Include data from multiple components in the request-response exchange. In Uniface 9.4 Beta, it was only possible to send the data of one component to the serverthe component containing the trigger that was fired. In Uniface 9.4 CR, you can specify data from the current component, as well as data from other components available in the web page, in the request and/or the response. 
+
+|  [Execution of Server-Side Triggers and Operations](DSPRequestResponseCycle.md "In DSPs, triggers and operations that are to be executed on the server are declared with the trigger and operation Proc instructions. When called at runtime, a sequence of events occurs in which the browser sends a request to the server, the server processes the request and generates a response, and the browser processes the response. This is the server request-response exchange.") [Input and Output Scope](InputAndOutputScoping.md "Uniface provides a data scoping mechanism to control the data that is included in the execution of DSP triggers and operations, whether they are executed on the client or on the server. All data is blocked until the result of the trigger or operation is processed by the browser. While blocked, the data cannot be modified by the enduser \(there is no point because it will be overwritten anyway\). Any trigger or operation requests in the queue that use the same data are put on hold until the data is unblocked again.") [scope](scope.md "Declares the scope block, which specifies the data that is to be included in a DSP request-response exchange.")  
+Data blocking to prevent race conditions |  All data involved in a request-response exchange is blocked for the duration of the exchange. The prevents race condition problems: as long as data is blocked, it cannot be modified by the end user (it will be overwritten anyway) and it cannot be used in other request-response cycles (the data is outdated).  |  [Input and Output Scope](InputAndOutputScoping.md "Uniface provides a data scoping mechanism to control the data that is included in the execution of DSP triggers and operations, whether they are executed on the client or on the server. All data is blocked until the result of the trigger or operation is processed by the browser. While blocked, the data cannot be modified by the enduser \(there is no point because it will be overwritten anyway\). Any trigger or operation requests in the queue that use the same data are put on hold until the data is unblocked again.")  
+Deleted widget properties |  The following widget properties are no longer available in Uniface 9.4 CR: 
+
+  * trigger:onchange and trigger:detailspecify whether a widget fires the trigger. This property was required to avoid unnecessary request-response exchanges if the trigger contained no Proc. In Uniface 9.4 CR, this is automatically determined by the existence of the trigger specification. If a trigger is not defined, it is never fired. The tab that contained these properties has been removed.
+  * onerrorspecify whether a trigger is fired if a validation error occurs on the browser. This property was required to fire a trigger even if an error occurred. It is no longer required because you can use the scope declaration prevent data from being submitted. Just exclude input in the scope declaration of the trigger 
+
+|    
+Full page update not supported |  It is not possible to specify that a RIA response includes the whole web page. |    
+Changed Proc behavior |  A new channel, LAYOUT, has been added to $webinfo.  The weblayout statement now copies the layout into the $webinfo("LAYOUT") channel instead of $webinfo("OUTPUT"). It also does not support the /append switch. |  [$webinfo](webinfo.md "Return or set information about the current web request.") weblayout  
+Operation calltrigger no longer fired |  In Uniface 9.4 Beta, the calltrigger operation was fired for every event initiated on the browser. It acted as a trigger dispatcher. In 9.4 CR, triggers are directly bound to the widget, so this intermediate operation is no longer required and is no longer fired. It is removed from the Uniface defaults.  |  [callfieldtrigger](calltrigger.md "Explicitly calls a Detail, Help, Menu, or an extended trigger on a field.")  
+New default code in triggers for DSP component  |  The Execute trigger contains a default web accessibility declaration making it, by default, public to the web.  |  [web](web.md "Determines whether the trigger or operation in which the web keyword is used can be called from a web browser in a dynamic request-response exchange.")  
+The Get State and Set State triggers are changed to enable a default mechanism to manage the request-response cycle.  |  [Get State](Get_State.md "Location for handling component-specific preprocessing.") [Set State](Set_State.md "Location for handling component-specific postprocessing.")  
+
+**Related Information**  
+
+Differences Between Uniface 9.4 GA and Uniface 9.4 CR
